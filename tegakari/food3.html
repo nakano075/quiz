@@ -232,6 +232,7 @@ h1 .quiz-name { display: none; }
   line-height: 1.35;
   color: var(--navy);
 }
+.answer-card h2.long { font-size: clamp(1.5rem, 7vw, 2.4rem); }
 .answer-card ul { margin: 6px 0 0; padding-left: 1.2em; text-align: left; font-size: 1.1rem; line-height: 1.7; }
 .answer-card li::marker { color: var(--orange); }
 
@@ -354,7 +355,7 @@ h1 .quiz-name { display: none; }
 
   .answer-card { margin-bottom: 0.3em; padding: 0.15em 0.8em 0.3em; }
   .answer-tag { font-size: 0.66em; }
-  .answer-card h2 { font-size: 2.7em; line-height: 1.28; }
+  .answer-card h2, .answer-card h2.long { font-size: 2.7em; line-height: 1.28; }
   .answer-card ul { margin-top: 0.1em; font-size: 0.72em; line-height: 1.55; }
 
   .actions {
@@ -711,6 +712,7 @@ function showAnswer() {
   answered = true;
   const q = questions[current];
   $("answerTitle").textContent = q.title;
+  $("answerTitle").classList.toggle("long", q.title.length >= 7);  // 長い答えは、不自然に折り返さない大きさにする
   $("answerDesc").replaceChildren(...q.desc.map((text) => {
     const li = document.createElement("li");
     li.textContent = text;
