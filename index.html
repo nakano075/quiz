@@ -75,6 +75,16 @@ h2::before { content: ""; width: 6px; height: 1.1em; border-radius: 3px; backgro
 }
 @keyframes rise { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.shunkan { --c1: #3ccf6e; --c2: #0d8f86; }
+.coin    { --c1: #f2c230; --c2: #b97800; }
+.counting { --c1: #ff7a8a; --c2: #d12f63; }
+.missing { --c1: #9d7bff; --c2: #5236c4; }
+.card:nth-of-type(4) { animation-delay: .24s; }
+.tile.num { min-height: 68px; font-size: 1.6rem; font-weight: 900; background: linear-gradient(135deg, var(--c1), var(--c2)); text-shadow: 0 2px 4px rgba(0,0,0,.45); }
+.tile.num::before { content: none; }
+.tile.wide-tile { grid-column: 1 / -1; min-height: 68px; }
+.tile.wide-tile .theme { font-size: 1.2rem; }
+.grid.sets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 </style>
 </head>
 <body>
@@ -97,6 +107,11 @@ h2::before { content: ""; width: 6px; height: 1.1em; border-radius: 3px; backgro
 <a class="card zatsugaku" href="zatsugaku/">
 <span class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M6 15l10 8 8-14 8 14 10-8-4 20H10z"/><rect x="10" y="38" width="28" height="4" rx="2" fill="#fff"/></svg></span>
 <span class="text"><span class="name">雑学クイズ</span><span class="desc">三択で目指せ雑学王</span><span class="count">全15本</span></span>
+<span class="arrow" aria-hidden="true">›</span>
+</a>
+<a class="card shunkan" href="shunkan/">
+<span class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="16" fill="none" stroke="#fff" stroke-width="4"/><path d="M24 27V17M19 5h10M24 5v6M37 13l3-3" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span>
+<span class="text"><span class="name">瞬間クイズ</span><span class="desc">一瞬だけ見て当てよう</span><span class="count">全23本</span></span>
 <span class="arrow" aria-hidden="true">›</span>
 </a>
 </main>
