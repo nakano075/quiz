@@ -18,10 +18,22 @@ jobs:
           SHEET_URL: ${{ secrets.SHEET_WEBHOOK_URL }}
           SHEET_TOKEN: ${{ secrets.SHEET_WEBHOOK_TOKEN }}
         run: |
-          if [ -z "$SHEET_URL" ]; then echo "管理表の接続先がまだ未設定のため、何もしません"; exit 0; fi
+          if [ -z "$SHEET_URL" ]; then echo "::error::管理表の接続先が未設定です"; exit 1; fi
           python3 - <<'PY'
-          import json, os, urllib.request
+          import json, os, sys, urllib.request
           body = json.dumps({"token": os.environ["SHEET_TOKEN"], "quizzes": json.load(open("quizzes.json"))}).encode()
           req = urllib.request.Request(os.environ["SHEET_URL"], body, {"Content-Type": "application/json"})
-          print(urllib.request.urlopen(req).read().decode())
+          text = urllib.request.urlopen(req).read().decode()
+          try:
+              res = json.loads(text)
+          except ValueError:
+              sys.exit("::error::管理表からの応答を読み取れません")
+          print(text)
+          if res.get("ok") is not True:
+              sys.exit("::error::管理表への送信に失敗しました: " + str(res.get("error")))
+          unresolved = res.get("unresolved")
+          if unresolved:
+              names = "、".join(f'{q.get("kind")}「{q.get("title")}」' for q in unresolved)
+              names = names.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              sys.exit(f"::error::選択肢の対応が決められないクイズが{len(unresolved)}件あります: {names}")
           PY
