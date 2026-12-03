@@ -23,7 +23,7 @@ jobs:
           import json, os, sys, urllib.request
           body = json.dumps({"token": os.environ["SHEET_TOKEN"], "quizzes": json.load(open("quizzes.json"))}).encode()
           req = urllib.request.Request(os.environ["SHEET_URL"], body, {"Content-Type": "application/json"})
-          text = urllib.request.urlopen(req).read().decode()
+          text = urllib.request.urlopen(req, timeout=120).read().decode()
           try:
               res = json.loads(text)
           except ValueError:
