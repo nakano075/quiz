@@ -80,6 +80,7 @@ h2::before { content: ""; width: 6px; height: 1.1em; border-radius: 3px; backgro
 .counting { --c1: #ff7a8a; --c2: #d12f63; }
 .missing { --c1: #9d7bff; --c2: #5236c4; }
 .card:nth-of-type(4) { animation-delay: .24s; }
+.card:nth-of-type(5) { animation-delay: .32s; }
 .tile.num { min-height: 68px; font-size: 1.6rem; font-weight: 900; background: linear-gradient(135deg, var(--c1), var(--c2)); text-shadow: 0 2px 4px rgba(0,0,0,.45); }
 .tile.num::before { content: none; }
 .tile.wide-tile { grid-column: 1 / -1; min-height: 68px; }
@@ -107,6 +108,11 @@ h2::before { content: ""; width: 6px; height: 1.1em; border-radius: 3px; backgro
 <a class="card counting" href="count/">
 <span class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#fff"><circle cx="14" cy="17" r="8"/><circle cx="34" cy="17" r="8"/><circle cx="24" cy="34" r="8"/></g></svg></span>
 <span class="text"><span class="name">数える</span><span class="desc">果物はいくつあった？</span><span class="count">全6本</span></span>
+<span class="arrow" aria-hidden="true">›</span>
+</a>
+<a class="card counting" href="counthard/">
+<span class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#fff"><circle cx="14" cy="17" r="8"/><circle cx="34" cy="17" r="8"/><circle cx="24" cy="34" r="8"/></g></svg></span>
+<span class="text"><span class="name">数える（難）</span><span class="desc">果物が多い！いくつあった？</span><span class="count">全6本</span></span>
 <span class="arrow" aria-hidden="true">›</span>
 </a>
 <a class="card missing" href="missing/">

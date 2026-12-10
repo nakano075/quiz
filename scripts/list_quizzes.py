@@ -15,6 +15,7 @@ KIND = {
     "tegakari": "手がかりクイズ",
     "shunkan/coin": "瞬間クイズ（硬貨）",
     "shunkan/coinhard": "瞬間クイズ（硬貨難）",
+    "shunkan/counthard": "瞬間クイズ（数える難）",
     "shunkan/count": "瞬間クイズ（数）",
     "shunkan/missing": "瞬間クイズ（間違い探し）",
 }
